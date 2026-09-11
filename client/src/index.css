@@ -134,3 +134,32 @@ body { font-family:"DM Sans", sans-serif; background:var(--paper); color:var(--i
 .map-caption { color: #f1f1ee; font-family: "DM Sans", sans-serif; font-size: 24px; font-weight: 400; letter-spacing: .01em; margin-top: -3px; }
 .map-caption .live-dot { display: none; }
 @media(max-width:680px){.tn-map { min-height: 325px; padding: 16px 10px 14px; }.chennai-map-svg { width: 250px; height: 275px; }.map-caption { font-size: 21px; }}
+
+.stock-tracker-section { max-width: 1240px; margin: 0 auto; padding: 90px 24px; border-top: 1px solid var(--line); }
+.stock-tracker-section .section-kicker, .stock-tracker-section h2 { color: #a7263a; }
+.stock-tracker-section h2 { text-shadow: 0 2px 0 rgba(167,38,58,.08); }
+.stock-tracker-section .tamil-line { color: #a7263a; }
+.stock-console { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; margin-top: 30px; }
+.stock-search, .stock-update { background: #fff9f7; border: 1px solid #e2b5bd; border-radius: 16px; padding: 22px; box-shadow: 0 12px 28px rgba(167,38,58,.07); }
+.stock-search { border-top: 4px solid #a7263a; }
+.stock-update { background: #7c182d; border-color: #7c182d; color: #fff9f2; }
+.stock-search h3, .stock-update h3 { margin: 0 0 18px; color: #8e1d35; font-family: "Fraunces", serif; font-size: 24px; }
+.stock-update h3 { color: #fff9f2; }
+.stock-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stock-fields label, .stock-update label { display: grid; gap: 6px; color: #766b62; font-size: 11px; font-weight: 800; }
+.stock-update label { color: #f3d9dd; margin-bottom: 12px; }
+.stock-fields select, .stock-fields input, .stock-update select, .stock-update input { width: 100%; box-sizing: border-box; border: 1px solid #e2b5bd; border-radius: 8px; padding: 10px; background: #fffdf9; color: #201c19; outline: none; }
+.stock-update select, .stock-update input { border-color: rgba(255,255,255,.25); background: rgba(255,255,255,.96); }
+.stock-fields select:focus, .stock-fields input:focus, .stock-update select:focus, .stock-update input:focus { border-color: #c22e49; box-shadow: 0 0 0 3px rgba(194,46,73,.15); }
+.stock-results { display: grid; gap: 9px; margin-top: 20px; }
+.stock-result { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid #eccbd0; background: #fff; border-radius: 10px; }
+.stock-result h4 { margin: 0 0 4px; color: #201c19; font-size: 13px; }
+.stock-result span { color: #8a7973; font-size: 10px; }
+.stock-result strong { color: #a7263a; font-size: 18px; white-space: nowrap; }
+.stock-empty { display: flex; align-items: center; gap: 9px; margin-top: 18px; padding: 14px; border-radius: 10px; background: #fff0f1; color: #8e1d35; font-size: 11px; line-height: 1.5; }
+.stock-empty svg { flex: none; color: #a7263a; }
+.stock-update .donor-submit { width: 100%; justify-content: center; background: #fff9f2; color: #8e1d35; margin-top: 7px; }
+.stock-update .donor-submit:hover { background: #f8c76d; }
+.stock-saved { display: block; color: #f8c76d; font-size: 10px; line-height: 1.4; margin-top: 12px; font-weight: 800; }
+@media(max-width:900px){.stock-console{grid-template-columns:1fr}}
+@media(max-width:680px){.stock-tracker-section{padding:68px 17px}.stock-fields{grid-template-columns:1fr}.stock-result{align-items:flex-start; flex-direction:column}.stock-result strong{font-size:16px}}
