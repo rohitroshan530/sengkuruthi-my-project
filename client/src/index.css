@@ -63,3 +63,15 @@ body { font-family:"DM Sans", sans-serif; background:var(--paper); color:var(--i
 .donor-summary { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0; }
 .donor-summary span { border: 1px solid var(--line); background: #fffdf9; border-radius: 999px; padding: 7px 10px; color: var(--red); font-size: 11px; font-weight: 800; }
 .phone-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(167,38,58,.35); text-underline-offset: 3px; }
+
+.tn-map { min-height: 330px; }
+.tn-map-svg { width: 220px; height: 300px; overflow: visible; filter: drop-shadow(0 18px 22px rgba(90,33,42,.16)); }
+.tn-land { fill: url(#tnFill); stroke: #751b2b; stroke-width: 2.5; stroke-linejoin: round; }
+.tn-coast { fill: none; stroke: rgba(255,239,231,.7); stroke-width: 2; stroke-linecap: round; }
+.district-line { fill: none; stroke: rgba(255,231,224,.35); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.tn-map-svg text { fill: #fffaf6; font-family: "DM Sans", sans-serif; font-size: 8px; font-weight: 800; paint-order: stroke; stroke: #751b2b; stroke-width: 2.5px; stroke-linejoin: round; }
+.tn-marker circle:first-child { fill: #f8c76d; stroke: #fffaf6; stroke-width: 2; }
+.tn-marker circle:last-child { fill: none; stroke: rgba(248,199,109,.5); stroke-width: 2; }
+.map-caption { display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--muted-ink); font-size: 10px; margin-top: -14px; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #4a8065; box-shadow: 0 0 0 4px rgba(74,128,101,.14); }
+@media(max-width:680px){.tn-map { min-height: 300px; }.tn-map-svg { width: 190px; height: 270px; }}
