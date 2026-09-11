@@ -107,3 +107,16 @@ body { font-family:"DM Sans", sans-serif; background:var(--paper); color:var(--i
 
 .creator-credit { color: #c4b9af; font-size: 6px; letter-spacing: .03em; opacity: .65; margin-left: 6px; white-space: nowrap; }
 @media(max-width:680px){.creator-credit{margin-left:0; width:100%; order:4; text-align:center; padding-top:5px;}}
+
+.active-donor-count { display: inline-flex; align-items: center; gap: 5px; color: #f8c76d; font-size: 10px; font-weight: 800; margin-top: 8px; }
+.active-donor-count svg { color: #f8c76d; }
+
+.stock-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); padding: 8px 0; margin: 0 0 12px; font-size: 9px; }
+.stock-row span { color: var(--muted-ink); }
+.stock-row b { color: #9a6e47; font-size: 9px; text-align: right; }
+.stock-detail { display: flex; align-items: flex-start; gap: 10px; background: #fff7ea; border: 1px solid #f1d5ad; border-radius: 12px; padding: 13px; margin: 14px 0 18px; color: #9a6e47; }
+.stock-detail > svg { flex: none; color: #c46c31; margin-top: 2px; }
+.stock-detail div { display: grid; gap: 4px; }
+.stock-detail span { color: var(--muted-ink); font-size: 10px; font-weight: 800; }
+.stock-detail strong { color: #9a6e47; font-size: 13px; }
+.stock-detail small { color: var(--muted-ink); font-size: 10px; line-height: 1.45; }
