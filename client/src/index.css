@@ -105,5 +105,5 @@ body { font-family:"DM Sans", sans-serif; background:var(--paper); color:var(--i
 @media(max-width:900px){.quick-hospital-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.quick-directory-section{padding:68px 17px}.quick-hospital-grid{grid-template-columns:1fr}}
 
-.creator-credit { color: #b4a89d; font-size: 8px; letter-spacing: .04em; opacity: .8; margin-left: 6px; white-space: nowrap; }
+.creator-credit { color: #c4b9af; font-size: 6px; letter-spacing: .03em; opacity: .65; margin-left: 6px; white-space: nowrap; }
 @media(max-width:680px){.creator-credit{margin-left:0; width:100%; order:4; text-align:center; padding-top:5px;}}
