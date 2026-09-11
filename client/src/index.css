@@ -75,3 +75,35 @@ body { font-family:"DM Sans", sans-serif; background:var(--paper); color:var(--i
 .map-caption { display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--muted-ink); font-size: 10px; margin-top: -14px; }
 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #4a8065; box-shadow: 0 0 0 4px rgba(74,128,101,.14); }
 @media(max-width:680px){.tn-map { min-height: 300px; }.tn-map-svg { width: 190px; height: 270px; }}
+
+.chennai-map-svg { width: 285px; height: 285px; }
+.chennai-land { fill: url(#chennaiFill); stroke: #751b2b; stroke-width: 2.5; stroke-linejoin: round; }
+.chennai-coast { fill: none; stroke: rgba(255,239,231,.78); stroke-width: 2.5; stroke-linecap: round; }
+.chennai-road { fill: none; stroke: rgba(255,230,222,.5); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 5 4; }
+.chennai-road.main-road { stroke: #f8c76d; stroke-width: 2.4; stroke-dasharray: none; opacity: .8; }
+.neighbourhood-line { fill: none; stroke: rgba(255,231,224,.25); stroke-width: 1; stroke-dasharray: 2 4; }
+.city-marker circle:first-child { fill: #f8c76d; stroke: #fffaf6; stroke-width: 2; }
+.city-marker circle:last-child { fill: none; stroke: rgba(248,199,109,.58); stroke-width: 2; }
+.chennai-map-svg text { fill: #fffaf6; font-family: "DM Sans", sans-serif; font-size: 8px; font-weight: 800; paint-order: stroke; stroke: #751b2b; stroke-width: 2.5px; stroke-linejoin: round; }
+.chennai-map-svg .map-title { fill: #f8c76d; font-size: 11px; letter-spacing: 2px; stroke-width: 3px; }
+@media(max-width:680px){.chennai-map-svg { width: 250px; height: 250px; }}
+
+.quick-directory-section { max-width: 1240px; margin: 0 auto; padding: 90px 24px; border-top: 1px solid var(--line); }
+.quick-directory-controls { max-width: 620px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: #fffdf9; border-radius: 12px; padding: 13px 15px; margin: 28px 0 20px; box-shadow: 0 10px 30px rgba(90,33,42,.05); }
+.quick-directory-controls > svg { color: var(--red); flex: none; }
+.quick-directory-controls input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 13px; color: var(--ink); }
+.quick-directory-controls button { border: 0; background: transparent; color: var(--muted-ink); display: grid; place-items: center; }
+.quick-hospital-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.quick-hospital-card { background: #fffdf9; border: 1px solid var(--line); border-radius: 14px; padding: 19px; min-height: 180px; box-shadow: 0 8px 24px rgba(90,33,42,.04); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.quick-hospital-card:hover { transform: translateY(-3px); border-color: rgba(167,38,58,.4); box-shadow: 0 14px 28px rgba(90,33,42,.09); }
+.quick-card-heading { display: flex; justify-content: space-between; align-items: center; color: var(--red); }
+.quick-card-heading span { color: var(--muted-ink); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.quick-hospital-card h3 { color: var(--ink); font-family: "Fraunces", serif; font-size: 21px; line-height: 1.05; margin: 17px 0 12px; }
+.quick-hospital-card p, .quick-hospital-card a { display: flex; align-items: flex-start; gap: 7px; color: var(--muted-ink); font-size: 11px; line-height: 1.5; text-decoration: none; }
+.quick-hospital-card p svg, .quick-hospital-card a svg { flex: none; color: var(--red); margin-top: 2px; }
+.quick-hospital-card a { color: var(--red); font-weight: 800; margin-top: 12px; }
+@media(max-width:900px){.quick-hospital-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.quick-directory-section{padding:68px 17px}.quick-hospital-grid{grid-template-columns:1fr}}
+
+.creator-credit { color: #b4a89d; font-size: 8px; letter-spacing: .04em; opacity: .8; margin-left: 6px; white-space: nowrap; }
+@media(max-width:680px){.creator-credit{margin-left:0; width:100%; order:4; text-align:center; padding-top:5px;}}
