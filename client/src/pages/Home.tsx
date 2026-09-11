@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowRight, BadgeCheck, Building2, CalendarDays, CheckCircle2, ChevronDown, CircleAlert, Clock3, Download,
   Droplets, ExternalLink, Filter, HeartHandshake, Hospital, MapPin, Menu, Phone,
@@ -49,14 +49,49 @@ function DetailDrawer({ hospital, onClose }: { hospital: HospitalRecord; onClose
   </div>;
 }
 
+type DonorForm = { name: string; phone: string; bloodGroup: string; location: string; lastDonation: string; availability: string };
+const emptyDonor: DonorForm = { name: "", phone: "", bloodGroup: "", location: "", lastDonation: "", availability: "" };
+
 function DonorApplication({ onSubmitted }: { onSubmitted: () => void }) {
-  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState<DonorForm>(emptyDonor);
   const [consent, setConsent] = useState(false);
-  if (submitted) return <div className="donor-success"><div className="success-icon"><CheckCircle2 size={28} /></div><div><h3>Thank you for stepping forward.</h3><p>Your donor interest has been recorded on this device. Our volunteer team will follow up with eligibility and next steps.</p><button className="outline-button" onClick={() => { setSubmitted(false); onSubmitted(); }}>Register another donor</button></div></div>;
-  return <form className="donor-form" onSubmit={(event) => { event.preventDefault(); if (consent) setSubmitted(true); }}>
-    <div className="form-grid"><label>Full name / முழுப் பெயர்<input required name="name" placeholder="Your name" /></label><label>Phone number / தொலைபேசி எண்<input required name="phone" type="tel" placeholder="+91 98765 43210" /></label><label>Blood group / இரத்த வகை<select required name="bloodGroup" defaultValue=""><option value="" disabled>Select group</option>{["A+","A−","B+","B−","AB+","AB−","O+","O−"].map((group) => <option key={group}>{group}</option>)}</select></label><label>District / locality / மாவட்டம் அல்லது பகுதி<input required name="location" placeholder="e.g. Adyar, Chennai" /></label><label>Last donation date / கடைசி இரத்த தான தேதி <span className="optional">(optional)</span><input name="lastDonation" type="date" /></label><label>Available for / எப்போது கிடைக்கலாம்<input required name="availability" placeholder="e.g. Emergencies, weekends" /></label></div>
-    <label className="consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /> <span>I agree to be contacted by Sengkuruthi volunteers about blood donation requests. This form is an expression of interest, not a medical eligibility confirmation.</span></label>
-    <button className="donor-submit" type="submit" disabled={!consent}><Droplets size={17} fill="currentColor" /> Join the donor network <ArrowRight size={16} /></button>
+  const [errors, setErrors] = useState<Partial<Record<keyof DonorForm | "consent", string>>>({});
+  const [submitted, setSubmitted] = useState<DonorForm | null>(null);
+  const today = new Date().toISOString().split("T")[0];
+
+  function update(field: keyof DonorForm, value: string) {
+    setForm((current) => ({ ...current, [field]: value }));
+    setErrors((current) => ({ ...current, [field]: undefined }));
+  }
+
+  function validate() {
+    const next: Partial<Record<keyof DonorForm | "consent", string>> = {};
+    if (form.name.trim().length < 2) next.name = "Enter your full name / முழுப் பெயரை உள்ளிடுங்கள்";
+    if (!/^\+?[0-9\s()-]{10,15}$/.test(form.phone.trim())) next.phone = "Enter a valid phone number / சரியான தொலைபேசி எண்ணை உள்ளிடுங்கள்";
+    if (!form.bloodGroup) next.bloodGroup = "Select your blood group / இரத்த வகையைத் தேர்ந்தெடுக்கவும்";
+    if (form.location.trim().length < 2) next.location = "Enter your locality / பகுதியை உள்ளிடுங்கள்";
+    if (form.lastDonation && form.lastDonation > today) next.lastDonation = "Date cannot be in the future / எதிர்கால தேதியைத் தேர்ந்தெடுக்க முடியாது";
+    if (form.availability.trim().length < 2) next.availability = "Tell us when you are available / எப்போது கிடைக்கலாம் என்பதை உள்ளிடுங்கள்";
+    if (!consent) next.consent = "Consent is required / ஒப்புதல் அவசியம்";
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  }
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!validate()) return;
+    try {
+      localStorage.setItem("sengkuruthi-donor-interest", JSON.stringify({ ...form, savedAt: new Date().toISOString() }));
+    } catch { /* Private browsing may block storage; the confirmation still works for this session. */ }
+    setSubmitted(form);
+    onSubmitted();
+  }
+
+  if (submitted) return <div className="donor-success"><div className="success-icon"><CheckCircle2 size={28} /></div><div><h3>Thank you for stepping forward. நன்றி!</h3><p>Your donor interest has been saved on this device. Our volunteer team can follow up after eligibility checks.</p><div className="donor-summary"><span>{submitted.bloodGroup} · {submitted.location}</span><span>{submitted.phone}</span></div><button className="outline-button" onClick={() => { setSubmitted(null); setForm(emptyDonor); setConsent(false); setErrors({}); }}>Register another donor / மற்றொருவரைப் பதிவு செய்யுங்கள்</button></div></div>;
+  return <form className="donor-form" noValidate onSubmit={submit}>
+    <div className="form-grid">{(["name", "phone", "bloodGroup", "location", "lastDonation", "availability"] as const).map((field) => <label key={field} className={errors[field] ? "has-error" : ""}>{field === "name" ? "Full name / முழுப் பெயர்" : field === "phone" ? "Phone number / தொலைபேசி எண்" : field === "bloodGroup" ? "Blood group / இரத்த வகை" : field === "location" ? "District / locality / மாவட்டம் அல்லது பகுதி" : field === "lastDonation" ? <>Last donation date / கடைசி இரத்த தான தேதி <span className="optional">(optional)</span></> : "Available for / எப்போது கிடைக்கலாம்"}{field === "bloodGroup" ? <select value={form[field]} onChange={(event) => update(field, event.target.value)}><option value="">Select group</option>{["A+", "A−", "B+", "B−", "AB+", "AB−", "O+", "O−"].map((group) => <option key={group}>{group}</option>)}</select> : <input value={form[field]} onChange={(event) => update(field, event.target.value)} name={field} type={field === "phone" ? "tel" : field === "lastDonation" ? "date" : "text"} max={field === "lastDonation" ? today : undefined} placeholder={field === "name" ? "Your name" : field === "phone" ? "+91 98765 43210" : field === "location" ? "e.g. Adyar, Chennai" : field === "availability" ? "e.g. Emergencies, weekends" : undefined} />} {errors[field] && <small className="form-error">{errors[field]}</small>}</label>)}</div>
+    <label className={`consent ${errors.consent ? "has-error" : ""}`}><input type="checkbox" checked={consent} onChange={(event) => { setConsent(event.target.checked); setErrors((current) => ({ ...current, consent: undefined })); }} /> <span>I agree to be contacted by Sengkuruthi volunteers about blood donation requests. This form is an expression of interest, not a medical eligibility confirmation.<br /><b>இரத்த தானக் கோரிக்கைகள் குறித்து தொடர்பு கொள்ள ஒப்புக்கொள்கிறேன்.</b></span></label>{errors.consent && <small className="form-error consent-error">{errors.consent}</small>}
+    <button className="donor-submit" type="submit"><Droplets size={17} fill="currentColor" /> Join the donor network / நன்கொடையாளர் வலையமைப்பில் சேருங்கள் <ArrowRight size={16} /></button>
   </form>;
 }
 
