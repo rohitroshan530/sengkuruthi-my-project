@@ -234,3 +234,13 @@ body { font-family:"DM Sans", sans-serif; background:var(--paper); color:var(--i
 
 .staff-login-link { display: inline-flex; align-items: center; gap: 5px; color: #8e1d35 !important; font-weight: 900; }.staff-login-link:hover { color: #c8294a !important; }
 @media(max-width:900px){.staff-login-link{display:none}}
+
+/* Sengkuruthi ambient blood-network animation */
+.hero-orb { animation: heroOrbFloat 7s ease-in-out infinite, heroOrbGlow 3.8s ease-in-out infinite; transform-origin: center; }.illustration-ring { animation: ringDrift 9s ease-in-out infinite; }.ring-b { animation-delay: -3s; }.heart-drop { animation: dropHeartbeat 2.2s ease-in-out infinite; }.pulse-dot { animation: pulseDot 1.7s ease-in-out infinite; }.hero-note { animation: noteFloat 5s ease-in-out infinite; }
+@keyframes heroOrbFloat { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-12px,10px,0) scale(1.04); } }
+@keyframes heroOrbGlow { 0%,100% { opacity: .72; } 50% { opacity: 1; } }
+@keyframes ringDrift { 0%,100% { transform: rotate(0deg) scale(1); opacity: .65; } 50% { transform: rotate(4deg) scale(1.025); opacity: .9; } }
+@keyframes dropHeartbeat { 0%,100% { transform: scale(1); } 12% { transform: scale(1.12); } 24% { transform: scale(1); } 36% { transform: scale(1.08); } 50% { transform: scale(1); } }
+@keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(248,199,109,.65); } 50% { box-shadow: 0 0 0 7px rgba(248,199,109,0); } }
+@keyframes noteFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media(prefers-reduced-motion: reduce) { .hero-orb, .illustration-ring, .heart-drop, .pulse-dot, .hero-note { animation: none; } }
